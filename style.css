@@ -579,3 +579,199 @@ footer {
         gap: 6px;
     }
 }
+
+    /* =====================================
+   STUDYSYNC NEW FEATURES
+===================================== */
+
+    /* TASK MANAGER */
+
+    .task-input-area,
+    .goal-setting {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .task-input-area input,
+    .goal-setting input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #taskSummary {
+        color: #977c90;
+        font-size: 12px;
+        margin: 8px 0 12px;
+    }
+
+    #taskList {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .task-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px;
+        background: #f3e7ed;
+        border-radius: 10px;
+    }
+
+    .task-item span {
+        flex: 1;
+        min-width: 0;
+        font-size: 13px;
+        color: #65496c;
+        overflow-wrap: anywhere;
+    }
+
+    .task-item.completed span {
+        text-decoration: line-through;
+        opacity: 0.55;
+    }
+
+    .task-item input {
+        width: auto;
+        margin: 0;
+        accent-color: #ba7895;
+    }
+
+    .delete-task {
+        padding: 6px 10px;
+        background: #e8dce7;
+        color: #76536e;
+    }
+
+    /* DAILY STUDY GOAL */
+
+    .goal-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 15px 0 8px;
+        color: #65496c;
+        font-size: 13px;
+    }
+
+    .goal-progress {
+        height: 12px;
+        background: #eadde7;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    #goalProgressFill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #ba7895, #e8a6bd);
+        border-radius: 20px;
+        transition: width 0.4s ease;
+    }
+
+    #goalMessage {
+        margin-top: 10px;
+        font-size: 12px;
+    }
+
+    .goal-setting input {
+        max-width: 180px;
+    }
+
+    /* WEEKLY ANALYTICS */
+
+    .analytics-summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .analytics-summary div {
+        background: #f3e7ed;
+        padding: 15px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .analytics-summary strong {
+        font-size: 24px;
+        color: #714e79;
+    }
+
+    .analytics-summary small {
+        color: #8e778e;
+        font-size: 11px;
+    }
+
+    .weekly-chart {
+        height: 150px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        gap: 8px;
+        padding: 12px 5px 0;
+        border-bottom: 1px solid #e5d4df;
+    }
+
+    .chart-day {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+    }
+
+    .chart-bar-area {
+        width: 100%;
+        height: 105px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .chart-bar {
+        width: 65%;
+        max-width: 32px;
+        min-height: 3px;
+        background: linear-gradient(180deg, #d99ab4, #a66d91);
+        border-radius: 6px 6px 0 0;
+        transition: height 0.3s ease;
+    }
+
+    .chart-day small {
+        color: #8e778e;
+        font-size: 10px;
+    }
+
+    .chart-note {
+        color: #9b8495;
+        text-align: center;
+        font-size: 11px;
+        margin-top: 12px;
+    }
+
+    /* RESPONSIVE NEW FEATURES */
+
+    @media (max-width: 550px) {
+        .task-input-area {
+            align-items: stretch;
+        }
+
+        .task-input-area button,
+        .goal-setting button {
+            padding: 10px;
+        }
+
+        .analytics-summary strong {
+            font-size: 20px;
+        }
+    }

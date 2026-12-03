@@ -1,25 +1,30 @@
 
 const HISTORY_KEY = "studysyncHistory";
 
-// Load saved session history
 function getHistory() {
-    return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+    try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+    } catch {
+        return [];
+    }
 }
 
-// Save session history
 function saveHistory(history) {
     localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
 }
 
-// Add a completed session
-export function addSessionHistory(points) {
+export function addSessionHistory(points, durationSeconds = 1500) {
     const history = getHistory();
+    const now = new Date();
 
     const newSession = {
+        id: Date.now(),
         number: history.length + 1,
         points: points,
-        date: new Date().toLocaleDateString(),
-        time: new Date().toLocaleTimeString()
+        durationSeconds: durationSeconds,
+        timestamp: now.toISOString(),
+        date: now.toLocaleDateString(),
+        time: now.toLocaleTimeString()
     };
 
     history.unshift(newSession);
@@ -28,7 +33,6 @@ export function addSessionHistory(points) {
     displayHistory();
 }
 
-// Display all completed sessions
 export function displayHistory() {
     const history = getHistory();
     const historyList = document.getElementById("sessionHistory");
@@ -45,7 +49,6 @@ export function displayHistory() {
 
     history.forEach(session => {
         const item = document.createElement("div");
-
         item.className = "history-item";
 
         const details = document.createElement("div");
@@ -66,6 +69,3 @@ export function displayHistory() {
         historyList.appendChild(item);
     });
 }
-
-// Load history when the page opens
-displayHistory();

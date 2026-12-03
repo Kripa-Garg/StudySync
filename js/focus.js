@@ -1,9 +1,17 @@
 
 import { updateLeaderboard } from "./leaderboard.js";
+
 import {
-    addSessionHistory,
-    displayHistory
+    addSessionHistory
 } from "./history.js";
+
+import {
+    refreshGoal
+} from "./goals.js";
+
+import {
+    refreshAnalytics
+} from "./analytics.js";
 
 let focusPoints = Number(localStorage.getItem("focusPoints")) || 0;
 let completedSessions = Number(localStorage.getItem("completedSessions")) || 0;
@@ -15,7 +23,6 @@ function displayProgress() {
     document.getElementById("distractions").textContent = distractions;
 
     updateLeaderboard(focusPoints);
-    displayHistory();
 }
 
 function saveProgress() {
@@ -24,16 +31,17 @@ function saveProgress() {
     localStorage.setItem("distractions", distractions);
 }
 
-export function completeSession() {
+export function completeSession(durationSeconds = 1500) {
     completedSessions++;
     focusPoints += 25;
 
     saveProgress();
 
-    // Add the completed session to history
-    addSessionHistory(25);
+    addSessionHistory(25, durationSeconds);
 
     displayProgress();
+    refreshGoal();
+    refreshAnalytics();
 
     alert("Congratulations! You earned 25 Focus Points! ⭐");
 }
@@ -58,10 +66,16 @@ export function resetProgress() {
 
     saveProgress();
 
-    // Clear session history too
     localStorage.removeItem("studysyncHistory");
 
     displayProgress();
+
+    // Refresh the new dashboard features.
+    refreshGoal();
+    refreshAnalytics();
+
+    document.getElementById("sessionHistory").innerHTML =
+        "<p class='empty-history'>No completed sessions yet. Start studying!</p>";
 
     alert("Your progress has been reset!");
 }

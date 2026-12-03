@@ -17,11 +17,27 @@ import {
     joinRoom
 } from "./rooms.js";
 
+import {
+    initTasks
+} from "./tasks.js";
+
+import {
+    initGoals
+} from "./goals.js";
+
+import {
+    refreshAnalytics
+} from "./analytics.js";
+
+import {
+    displayHistory
+} from "./history.js";
+
 // TIMER CONTROLS
 
 document.getElementById("startBtn").addEventListener("click", () => {
-    startTimer(() => {
-        completeSession();
+    startTimer((durationSeconds) => {
+        completeSession(durationSeconds);
     });
 });
 
@@ -68,3 +84,11 @@ document.getElementById("createRoomBtn").addEventListener("click", () => {
 document.getElementById("joinRoomBtn").addEventListener("click", () => {
     joinRoom();
 });
+
+// NEW FEATURES
+
+initTasks();
+initGoals();
+
+displayHistory();
+refreshAnalytics();

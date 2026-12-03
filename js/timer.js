@@ -11,7 +11,9 @@ function updateTimerDisplay() {
         `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 
     const progress = (timeLeft / selectedDuration) * 100;
-    document.getElementById("progressFill").style.width = progress + "%";
+
+    document.getElementById("progressFill").style.width =
+        progress + "%";
 }
 
 export function setTimerMode(mode) {
@@ -37,11 +39,15 @@ export function startTimer(onComplete) {
 
         if (timeLeft <= 0) {
             pauseTimer();
+
             timeLeft = 0;
             updateTimerDisplay();
 
+            if (typeof onComplete === "function") {
+                onComplete(selectedDuration);
+            }
+
             alert("Focus session completed! 🎉");
-            onComplete();
         }
     }, 1000);
 }
@@ -56,3 +62,5 @@ export function resetTimer() {
     timeLeft = selectedDuration;
     updateTimerDisplay();
 }
+
+updateTimerDisplay();

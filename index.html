@@ -26,28 +26,22 @@
                 <div class="window">
                     <div class="window-light"></div>
                 </div>
-
                 <div class="shelf">
                     <div class="shelf-books">📚 📕 📗</div>
                     <div class="shelf-books">📘 📙</div>
                 </div>
-
                 <div class="plant">🪴</div>
                 <div class="wall-clock">◷</div>
-
                 <div class="desk">
                     <div class="desk-items">📚 ☕ 💻</div>
                 </div>
-
                 <div class="avatar-area">
                     <div class="avatar-name">YOU</div>
                     <div class="avatar">👩🏻‍💻</div>
                     <div class="avatar-caption">Studying hard!</div>
                 </div>
-
                 <div class="room-label">YOUR STUDY ROOM</div>
             </div>
-
             <div class="room-floor">
                 <div class="rug"></div>
                 <div class="sofa">🛋️</div>
@@ -62,28 +56,21 @@
                     <span>⏳</span>
                     <h2>Pomodoro Timer</h2>
                 </div>
-
                 <p class="subtext">Time to focus on your goals</p>
                 <div id="timer">25:00</div>
-
                 <div class="timer-progress">
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
-
                 <div class="mode-switch">
                     <button id="normalMode" class="mode-btn active">25 Min</button>
                     <button id="demoMode" class="mode-btn">Demo • 10 Sec</button>
                 </div>
-
                 <div class="timer-buttons">
                     <button id="startBtn">▶ Start</button>
                     <button id="pauseBtn" class="secondary">Ⅱ Pause</button>
                     <button id="resetBtn" class="secondary">↻ Reset</button>
                 </div>
-
-                <p class="session-label" id="sessionLabel">
-                    FOCUS SESSION • 25 MIN
-                </p>
+                <p class="session-label" id="sessionLabel">FOCUS SESSION • 25 MIN</p>
             </section>
 
             <section class="panel-card room-card">
@@ -91,20 +78,13 @@
                     <span>🏠</span>
                     <h2>Study Room</h2>
                 </div>
-
                 <input type="text" id="username" placeholder="Enter your name">
-
-                <button id="createRoomBtn" class="full-button">
-                    + Create a Room
-                </button>
-
+                <button id="createRoomBtn" class="full-button">+ Create a Room</button>
                 <p id="roomCode">No room created yet</p>
-
                 <div class="join-area">
                     <input type="text" id="joinCode" placeholder="Enter room code">
                     <button id="joinRoomBtn">Join</button>
                 </div>
-
                 <p id="roomStatus">Not in a room</p>
             </section>
 
@@ -113,68 +93,105 @@
                     <span>⭐</span>
                     <h2>Your Progress</h2>
                 </div>
-
                 <div class="stats-grid">
                     <div class="stat">
-                        <span>🏆</span>
-                        <strong id="points">0</strong>
+                        <span>🏆</span><strong id="points">0</strong>
                         <small>Focus Points</small>
                     </div>
-
                     <div class="stat">
-                        <span>📖</span>
-                        <strong id="sessions">0</strong>
+                        <span>📖</span><strong id="sessions">0</strong>
                         <small>Sessions</small>
                     </div>
-
                     <div class="stat">
-                        <span>☕</span>
-                        <strong id="distractions">0</strong>
+                        <span>☕</span><strong id="distractions">0</strong>
                         <small>Distractions</small>
                     </div>
                 </div>
-
-                <button id="distractionBtn" class="distraction-button">
-                    Record a Distraction
-                </button>
-
-                <button id="resetProgressBtn" class="reset-progress-button">
-                    Reset My Progress
-                </button>
+                <button id="distractionBtn" class="distraction-button">Record a Distraction</button>
+                <button id="resetProgressBtn" class="reset-progress-button">Reset My Progress</button>
             </section>
 
+            <!-- TASK MANAGER -->
+            <section class="panel-card task-card">
+                <div class="panel-heading">
+                    <span>📝</span>
+                    <h2>My Study Tasks</h2>
+                </div>
+                <div class="task-input-area">
+                    <input type="text" id="taskInput" placeholder="What do you need to study?">
+                    <button id="addTaskBtn">Add</button>
+                </div>
+                <p id="taskSummary">0 tasks remaining</p>
+                <ul id="taskList"></ul>
+            </section>
+
+            <!-- DAILY STUDY GOAL -->
+            <section class="panel-card goal-card">
+                <div class="panel-heading">
+                    <span>🎯</span>
+                    <h2>Daily Study Goal</h2>
+                </div>
+                <p class="subtext">Set your daily focus target in minutes.</p>
+                <div class="goal-setting">
+                    <input type="number" id="goalInput" min="1" max="1440" placeholder="Target minutes">
+                    <button id="saveGoalBtn">Save Goal</button>
+                </div>
+                <div class="goal-info">
+                    <strong id="goalProgressText">0 / 120 minutes</strong>
+                    <span id="goalPercent">0%</span>
+                </div>
+                <div class="goal-progress">
+                    <div id="goalProgressFill"></div>
+                </div>
+                <p id="goalMessage" class="subtext">Every focused minute counts!</p>
+            </section>
+
+            <!-- STUDY ANALYTICS -->
+            <section class="panel-card analytics-card">
+                <div class="panel-heading">
+                    <span>📊</span>
+                    <h2>Weekly Study Analytics</h2>
+                </div>
+                <div class="analytics-summary">
+                    <div>
+                        <strong id="weeklyMinutes">0</strong>
+                        <small>Focus minutes this week</small>
+                    </div>
+                    <div>
+                        <strong id="weeklySessions">0</strong>
+                        <small>Completed sessions</small>
+                    </div>
+                </div>
+                <div id="weeklyChart" class="weekly-chart"></div>
+                <p class="chart-note">Your focus time over the last 7 days</p>
+            </section>
+
+            <!-- LEADERBOARD -->
             <section class="panel-card leaderboard-card">
                 <div class="panel-heading">
                     <span>🥇</span>
                     <h2>Leaderboard</h2>
                 </div>
-
                 <ol id="leaderboard"></ol>
             </section>
 
-            <!-- NEW SESSION HISTORY SECTION -->
+            <!-- SESSION HISTORY -->
             <section class="panel-card history-card">
                 <div class="panel-heading">
                     <span>📚</span>
                     <h2>Study Session History</h2>
                 </div>
-
                 <div id="sessionHistory">
-                    <p class="empty-history">
-                        No completed sessions yet. Start studying!
-                    </p>
+                    <p class="empty-history">No completed sessions yet. Start studying!</p>
                 </div>
             </section>
 
         </aside>
     </main>
 
-    <footer>
-        StudySync © 2026 | Focus Together. Achieve Together.
-    </footer>
+    <footer>StudySync © 2026 | Focus Together. Achieve Together.</footer>
 
     <script type="module" src="js/app.js"></script>
-
 </body>
 
 </html>
