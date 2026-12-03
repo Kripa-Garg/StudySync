@@ -2,9 +2,9 @@
 
 ## About the Project
 
-StudySync is an idea for a collaborative study platform that makes studying a little more engaging. The concept is simple: instead of studying alone and constantly fighting distractions, students can join a virtual study room, work alongside others and keep each other motivated.
+StudySync is a collaborative study platform concept that makes studying a little more engaging. The concept is simple: instead of studying alone and constantly fighting distractions, students can join a virtual study room, work alongside others and keep each other motivated.
 
-The platform combines the Pomodoro technique with a gaming-inspired experience to make focused study sessions more interesting.
+The platform aims to combine the Pomodoro technique with a gaming-inspired experience to make focused study sessions more interesting.
 
 ## Why StudySync?
 
@@ -25,7 +25,7 @@ The proposed platform includes the following features:
 
 ## Technology and Tools
 
-The planned implementation uses technologies such as:
+The planned full version will use technologies such as:
 
 - Node.js and Express.js
 - JavaScript, HTML and CSS
@@ -35,9 +35,17 @@ The planned implementation uses technologies such as:
 
 ## Current Project Status
 
-This repository is currently being used to organize StudySync documentation and demonstrate software engineering practices, including Git version control, branching, pull requests and code reviews.
+A functional frontend prototype of StudySync now works in the browser, built with HTML, CSS and JavaScript, with data saved in LocalStorage. It includes:
 
-The features described above represent the proposed system, not a completed application.
+- A Pomodoro timer with a 10-second demo mode
+- Simulated study rooms (a room code works only in the same browser)
+- Task manager, daily study goals and weekly analytics
+- Focus points, a leaderboard with sample players and session history
+- A button to record distractions manually
+
+User accounts, real-time multiplayer rooms, synchronized sessions, break sessions, health points, a backend and a database are still planned and not yet implemented.
+
+The repository is also used to practise software engineering skills, including Git version control, branching, pull requests and code reviews.
 
 ---
 
