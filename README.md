@@ -1,20 +1,23 @@
 # StudySync – Decentralized Focus & Pomodoro Battle Arena 🎯
 
-**StudySync** is a gamified study platform designed to make focused learning more engaging, interactive, and motivating. It introduces a competitive study environment where users can participate in virtual study rooms, follow Pomodoro sessions, earn focus points, and track their productivity.
+**StudySync** is a gamified study platform designed to make focused learning more engaging, interactive, and motivating. It introduces a competitive study environment where users can participate in virtual study rooms, follow Pomodoro sessions, manage study tasks, set daily goals, earn focus points, and track their productivity.
 
 The idea behind StudySync is simple: make studying less lonely and more rewarding through gamification.
 
 ## ✨ Key Features
 
 - **Pomodoro Timer:** A 25-minute study timer with start, pause, and reset controls.
-- **Demo Mode:** A 10-second timer mode for quickly testing the application.
-- **Virtual Study Rooms:** Create and join study rooms using room codes (simulated in the current prototype).
+- **Demo Mode:** A 10-second timer mode for quickly testing the application. Demo sessions also earn points and are recorded.
+- **Virtual Study Rooms:** Create and join study rooms using room codes (simulated: a code works only in the browser that created it).
+- **Task Manager:** Add, complete, and delete study tasks, with a count of tasks remaining.
+- **Daily Study Goals:** Set a daily target in minutes (default: 120) and track progress with a progress bar.
+- **Weekly Study Analytics:** Visualize focus time and completed study sessions over the last seven days.
 - **Focus Points:** Earn 25 points for every completed study session.
 - **Distraction Tracker:** Keep track of distractions during study sessions.
 - **Leaderboard:** Compare focus points with sample players.
 - **Session History:** View completed sessions along with their dates, times, and earned points.
 - **Progress Tracking:** Automatically save study progress using browser LocalStorage.
-- **Reset Progress:** Clear saved points, sessions, and distraction records.
+- **Reset Progress:** Clear points, sessions, distractions, and session history. Tasks and your daily goal are kept.
 
 ## 📸 Application Screenshot
 
@@ -46,7 +49,10 @@ StudySync/
 │   ├── rooms.js
 │   ├── focus.js
 │   ├── leaderboard.js
-│   └── history.js
+│   ├── history.js
+│   ├── tasks.js
+│   ├── goals.js
+│   └── analytics.js
 │
 ├── docs/
 │   └── project-overview.md
@@ -79,12 +85,17 @@ cd StudySync
 ```
 
 3. Open the folder in Visual Studio Code.
-
 4. Install the Live Server extension if you haven't already.
-
 5. Right-click `index.html` and select **Open with Live Server**.
-
 6. The StudySync application will open in your browser.
+
+Alternatively, run it using Python:
+
+```bash
+python -m http.server 5500
+```
+
+Then visit `http://localhost:5500` in your browser.
 
 ## ⚙️ How It Works
 
@@ -92,9 +103,12 @@ cd StudySync
 2. Start a Pomodoro study session.
 3. Use the pause or reset controls whenever required.
 4. Complete a session to earn 25 focus points.
-5. Track your distractions and study history.
-6. Check the leaderboard to compare your progress.
-7. Create or join a virtual study room using a room code.
+5. Add study tasks and mark them as completed.
+6. Set a daily study goal and monitor your progress.
+7. Track your weekly focus time and completed sessions through analytics.
+8. Record distractions and review your session history.
+9. Check the leaderboard to compare your progress.
+10. Create or join a virtual study room using a room code.
 
 ## 💾 Data Storage
 
@@ -104,8 +118,11 @@ The current prototype uses browser LocalStorage to maintain:
 - Completed study sessions
 - Distraction count
 - Session history
+- Study tasks
+- Daily study goals
+- Room and user information
 
-This allows user progress to remain available after refreshing the browser on the same device and browser.
+This allows supported user data to remain available after refreshing the browser on the same device and browser.
 
 ## 🔮 Future Enhancements
 
@@ -118,10 +135,23 @@ The following features are planned for future development:
 - Real-time leaderboard synchronization.
 - Competitive focus battles and reward mechanisms.
 - Advanced productivity analytics and study reports.
+- Cloud-based synchronization across devices.
 
 ## 📌 Current Project Status
 
-StudySync is currently a **functional frontend prototype**. Its timer, room simulation, focus-point system, leaderboard, session history, and local progress tracking are implemented.
+StudySync is currently a **functional frontend prototype**.
+
+The following features have been implemented:
+
+- Pomodoro timer with demo mode.
+- Virtual study room creation and joining simulation.
+- Focus-point and distraction tracking.
+- Leaderboard with sample players.
+- Study session history.
+- Task management.
+- Daily study goals and progress tracking.
+- Weekly productivity analytics.
+- LocalStorage-based data persistence.
 
 Backend services, real-time multiplayer functionality, database integration, authentication, and camera-based attention monitoring are planned enhancements and are not yet implemented.
 
